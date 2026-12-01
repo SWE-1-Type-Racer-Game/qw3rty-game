@@ -1,4 +1,6 @@
-export const prompts = [
+export class PromptGenerator{
+
+    prompts = [
     // Addition prompts
     {id: 1, text: "Alice has 10 chocolates. She is given 5 more. How many chocolates does Alice have now?", correctAnswer: "15", category: "Addition", isCompleted: false},
     {id: 2, text: "Tom has 15 marbles. He finds 5 more marbles. How many marbles does Tom have now?", correctAnswer: "20", category: "Addition", isCompleted: false},
@@ -59,3 +61,14 @@ export const prompts = [
     {id: 49, text: "Mia has 2/4 of a pie. She gets an additional 1/4 from her friend. How much of the pie does Mia have now?", correctAnswer: "3/4", category: "Fractions", isCompleted: false},
     {id: 50, text: "Jack has 4/9 of a cake. He eats 2/9 of the cake. How much of the cake does Jack have left?", correctAnswer: "2/9", category: "Fractions", isCompleted: false}
 ]
+
+    getRandomPrompts(){ 
+        const pool = [...prompts]
+        const random = []
+        for (let i = 49; i > 39; i--) {
+            random.push(pool.splice(Math.floor(Math.random() * (i + 1)), 1)[0]);
+        }
+        return random
+    }
+
+}

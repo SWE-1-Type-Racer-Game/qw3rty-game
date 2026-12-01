@@ -8,14 +8,15 @@ import { useTimer } from '../hooks/useTimer.js'
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Prompt } from '../classes/Prompt.js'
-import { prompts } from './Prompts.jsx'
 import { AnswerBox } from './AnswerBox.jsx';
 import { useSubmit } from '../hooks/useSubmit.js';
 import { ProgressBar } from './ProgressBar.jsx';
 import { PauseModal } from './PauseModal.jsx'
+import { PromptGenerator } from '../classes/PromptGenerator.js'
 
 export function GameScreen({ onQuit, onViewLeaderboard, onRaceComplete }) {
     const [promptIndex, setPromptIndex] = React.useState(0)
+    const [prompts, setPrompts] = React.useState(() => new PromptGenerator().getRandomPrompts())
     const selectedPrompt = prompts[promptIndex]
     const prompt = new Prompt(selectedPrompt.text, selectedPrompt.correctAnswer, selectedPrompt.category, selectedPrompt.isCompleted)
     const typing = useTyping(prompt)
@@ -64,6 +65,7 @@ export function GameScreen({ onQuit, onViewLeaderboard, onRaceComplete }) {
 
     const handleReset = () => {
         setPromptIndex(0)
+        setPrompts(new PromptGenerator().getRandomPrompts())
         typing.resetTyping()
         clearAnswer()
         resetRace()
@@ -130,6 +132,8 @@ export function GameScreen({ onQuit, onViewLeaderboard, onRaceComplete }) {
                 incorrect={typing.incorrect}
                 isIncorrect={typing.isIncorrect}
             />
+
+            <p className="prompts-left">Prompt <span>{promptIndex+1}</span> of 10</p>
 
             <InputBox
                 onChange={handleChange}
