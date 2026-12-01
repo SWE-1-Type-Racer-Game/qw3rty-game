@@ -1,28 +1,30 @@
-
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 function useLeaderboard() {
     // Store leaderboard entries in React state
-    const [bestTimes, setBestTimes] = useState([
-        { time: 10.00, score: 1000, date: '2/28/2026' },
-        { time: 20.00, score: 950, date: '9/15/2026' },
-        { time: 85.00, score: 950, date: '11/9/2026' },
-        { time: 97.69, score: 850, date: '11/8/2026' },
-        { time: 77.77, score: 777, date: '7/7/2027' }
-    ])
+    // Load saved leaderboard entries from local storage
+    const [bestTimes, setBestTimes] = useState(() => { const savedTimes = localStorage.getItem('qw3rtyLeaderboard')
+        return savedTimes ? JSON.parse(savedTimes) : []
+    })
 
-    // Add a completed race and its date
-    const addResult = (time) => {
+    // save leaderboard entries whenever they change
+    useEffect(() => {
+        localStorage.setItem('qw3rtyLeaderboard', JSON.stringify(bestTimes))
+    }, [bestTimes])
+
+    // Add a completed race, its score and date
+    const addResult = (time, score) => {
         const newEntry = {
             time: time,
+            score: score,
             date: new Date().toLocaleDateString()
         }
 
         setBestTimes((prevBestTimes) => {
             const updatedTimes = [...prevBestTimes, newEntry]
 
-            // Sort by fastest completion time
-            updatedTimes.sort((a, b) => a.time - b.time)
+            // Sort by fastest completion score, then time as tiebreaker
+            updatedTimes.sort((a, b) => b.score - a.score || a.time - b.time)
 
             // Keep only the top five
             return updatedTimes.slice(0, 5)

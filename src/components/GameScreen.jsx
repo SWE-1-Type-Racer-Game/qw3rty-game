@@ -1,6 +1,6 @@
 import { InputBox } from './InputBox.jsx'
 import '../styling/GameScreen.css'
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { PromptDisplay } from './PromptDisplay.jsx'
 import { useTyping } from '../hooks/useTyping.js'
 import { useRace } from '../hooks/useRace.js'
@@ -14,7 +14,7 @@ import { useSubmit } from '../hooks/useSubmit.js';
 import { ProgressBar } from './ProgressBar.jsx';
 import { PauseModal } from './PauseModal.jsx'
 
-export function GameScreen({ onQuit, onViewLeaderboard }) {
+export function GameScreen({ onQuit, onViewLeaderboard, onRaceComplete }) {
     const [promptIndex, setPromptIndex] = React.useState(0)
     const selectedPrompt = prompts[promptIndex]
     const prompt = new Prompt(selectedPrompt.text, selectedPrompt.correctAnswer, selectedPrompt.category, selectedPrompt.isCompleted)
@@ -27,7 +27,19 @@ export function GameScreen({ onQuit, onViewLeaderboard }) {
     const { status, score, startRace, pauseRace, resumeRace, endRace, resetRace, incrementCharacterCount, incrementTypoCount } = race
     const {elapsedSeconds, startTimer, pauseTimer, resumeTimer, endTimer, resetTimer} = timer
 
+    // prevent race from being recorded multiple times
+    const resultRecorded = useRef(false)
+
+    // add  final race results to the leaderboard
+    useEffect(() => {
+        if (status === 'finished' && !resultRecorded.current) {
+            resultRecorded.current = true
+            onRaceComplete(race.elapsedSeconds, score)
+        }
+    }, [status, race.elapsedSeconds, score, onRaceComplete])
+
     const handleStart = () => {
+        resultRecorded.current = false
         typing.resetTyping()
         clearAnswer()
         startRace()
@@ -82,6 +94,7 @@ export function GameScreen({ onQuit, onViewLeaderboard }) {
         
         incrementCharacterCount(prompt.text.length)
 
+        // change to pomptIndex === 0) for quick testing, original is promptIndex === prompts.length - 1
         if (promptIndex === prompts.length - 1) {
             endRace()
             endTimer()
@@ -112,7 +125,7 @@ export function GameScreen({ onQuit, onViewLeaderboard }) {
             </p>
 
             <p className="time-left">
-                Time elapsed: <span className="time-left-value">{elapsedSeconds}s</span>
+                Time elapsed: <span className="time-left-value">{elapsedSeconds.toFixed(3)}s</span>
             </p>
 
             <PromptDisplay

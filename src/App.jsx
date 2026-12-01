@@ -9,7 +9,7 @@ function App() {
   // diagram: -currentScreen: string
   const [currentScreen, setCurrentScreen] = useState('menu')
 
-  const { bestTimes } = useLeaderboard()
+  const { bestTimes, addResult, clearLeaderboard } = useLeaderboard()
 
   // diagram: +handleStartRace(), +handleQuit(), plus a leaderboard handler
   const handleStartRace = () => setCurrentScreen('game')
@@ -18,15 +18,14 @@ function App() {
 
   return (
     <div className="App">
-      <div key ={currentScreen} className ="screen">
-        {currentScreen === 'menu' && (
-          <MainMenu
-            onStart={handleStartRace}
-            onViewLeaderboard={handleViewLeaderboard}
-          />
-        )}
+        <div key ={currentScreen} className ="screen">
+          {currentScreen === 'menu' && (
+            <MainMenu
+              onStart={handleStartRace}
+              onViewLeaderboard={handleViewLeaderboard}
+            />
+          )}
 
-      
         {currentScreen === 'game' && (
           <>
             <button className="back-button" onClick={handleQuit}>
@@ -34,7 +33,8 @@ function App() {
             </button>
             <GameScreen 
               onQuit={handleQuit}
-              onViewLeaderboard={ handleViewLeaderboard }
+              onViewLeaderboard={handleViewLeaderboard}
+              onRaceComplete={addResult}
             />
           </>
         )}
@@ -44,7 +44,10 @@ function App() {
             <button className="back-button" onClick={handleQuit}>
               ← Main Menu
             </button>
-            <LeaderboardScreen bestTimes={bestTimes} />
+            <button className="play-again-button" onClick={handleStartRace}>
+              ← Play Again
+            </button>
+            <LeaderboardScreen bestTimes={bestTimes} onClear={clearLeaderboard} />
           </>
         )}
       </div>
