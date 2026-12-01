@@ -107,6 +107,10 @@ export function GameScreen({ onQuit, onViewLeaderboard }) {
                 total={prompt.text.length}
             />
 
+            <p className = "prompt-index">
+                Prompt: <span>{promptIndex+1}/10</span>
+            </p>
+
             <p className="time-left">
                 Time elapsed: <span className="time-left-value">{elapsedSeconds}s</span>
             </p>

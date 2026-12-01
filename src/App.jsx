@@ -18,33 +18,36 @@ function App() {
 
   return (
     <div className="App">
-      {currentScreen === 'menu' && (
-        <MainMenu
-          onStart={handleStartRace}
-          onViewLeaderboard={handleViewLeaderboard}
-        />
-      )}
+      <div key ={currentScreen} className ="screen">
+        {currentScreen === 'menu' && (
+          <MainMenu
+            onStart={handleStartRace}
+            onViewLeaderboard={handleViewLeaderboard}
+          />
+        )}
 
-      {currentScreen === 'game' && (
-        <>
-          <button className="back-button" onClick={handleQuit}>
-            ← Main Menu
-          </button>
-          <GameScreen 
-            onQuit={handleQuit}
-            onViewLeaderboard={ handleViewLeaderboard }
-           />
-        </>
-      )}
+      
+        {currentScreen === 'game' && (
+          <>
+            <button className="back-button" onClick={handleQuit}>
+              ← Main Menu
+            </button>
+            <GameScreen 
+              onQuit={handleQuit}
+              onViewLeaderboard={ handleViewLeaderboard }
+            />
+          </>
+        )}
 
-      {currentScreen === 'leaderboard' && (
-        <>
-          <button className="back-button" onClick={handleQuit}>
-            ← Main Menu
-          </button>
-          <LeaderboardScreen bestTimes={bestTimes} />
-        </>
-      )}
+        {currentScreen === 'leaderboard' && (
+          <>
+            <button className="back-button" onClick={handleQuit}>
+              ← Main Menu
+            </button>
+            <LeaderboardScreen bestTimes={bestTimes} />
+          </>
+        )}
+      </div>
     </div>
   )
 }

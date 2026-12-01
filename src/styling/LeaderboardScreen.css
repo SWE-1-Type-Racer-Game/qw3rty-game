@@ -1,65 +1,65 @@
+/* Uses the shared tokens from index.css so it matches the menu and modals
+   in both light and dark mode */
 .leaderboard-screen {
+  flex-grow: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  min-height: 100vh;
-  padding: 70px 20px 40px;
+  padding: 70px 16px 40px;
   box-sizing: border-box;
-  background-color: #1e1e1e;
-  color: #f5f5f5;
-  font-family: 'Courier New', Courier, monospace;
+  font-family: var(--game-font);
 }
 
-/* Leaderboard title */
+/* Leaderboard title (matches .main-menu h1) */
 .leaderboard-screen h1 {
-  font-family: inherit;
-  font-size: 2.8rem;
-  font-weight: bold;
-  line-height: 1.1;
   margin: 0 0 12px;
+  font-family: var(--game-font);
+  font-weight: bold;
   text-align: center;
 }
 
 /* Subtitle */
 .leaderboard-screen h2 {
-  font-family: inherit;
-  font-size: 1.0rem;
-  font-weight: normal;
-  color: #aaa;
   margin: 0 0 35px;
+  font-family: var(--game-font);
+  font-size: 1rem;
+  font-weight: normal;
+  color: var(--text);
   text-align: center;
 }
 
-/* Leaderboard table */
+/* Leaderboard table: same card look as the modals */
 .leaderboard-table {
   width: 600px;
-  max-width: 90%;
+  max-width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  background-color: #2d2d2d;
-  border: 1px solid #555;
-  border-radius: 8px;
+  background: var(--bg);
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
   overflow: hidden;
   font-family: inherit;
 }
 
-/* Table headings */
+/* Table headings use the accent colors, like the buttons */
 .leaderboard-table th {
   padding: 16px;
-  background-color: #383838;
-  color: #f5f5f5;
-  border-bottom: 2px solid #555;
+  background: var(--accent-bg);
+  color: var(--accent);
+  border-bottom: 3px solid var(--accent-border);
   text-align: center;
   font-family: inherit;
-  font-size: 1.0rem;
+  font-size: 1rem;
 }
 
 /* Table entries */
 .leaderboard-table td {
   padding: 16px;
   text-align: center;
-  border-bottom: 1px solid #444;
+  color: var(--text-h);
+  border-bottom: 1px solid var(--border);
   font-family: inherit;
   font-size: 1rem;
 }
@@ -71,5 +71,5 @@
 
 /* Highlight row on hover */
 .leaderboard-table tbody tr:hover {
-  background-color: #383838;
+  background: var(--code-bg);
 }
