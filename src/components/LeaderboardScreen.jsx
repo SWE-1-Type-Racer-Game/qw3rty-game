@@ -1,7 +1,23 @@
-
 import '../styling/LeaderboardScreen.css'
+import { useState } from 'react'
+import { ClearLeaderboardModal } from './ClearLeaderboardModal.jsx'
 
-function LeaderboardScreen({ bestTimes }) {
+function formatTime(time) {
+    const totalHundredths = Math.round(time * 100)
+    const minutes = Math.floor(totalHundredths / 6000)
+    const seconds = ((totalHundredths % 6000) / 100).toFixed(2)
+
+    return `${minutes}:${seconds.padStart(5, '0')}`
+}
+function LeaderboardScreen({ bestTimes, onClear }) {
+    const [showClearModal, setShowClearModal] = useState(false)
+
+    // Clear the leaderboard and close the popup
+    const handleClear = () => {
+        onClear()
+        setShowClearModal(false)
+    }
+
     return (
         <div className="leaderboard-screen">
             <h1>Leaderboard</h1>
@@ -25,14 +41,33 @@ function LeaderboardScreen({ bestTimes }) {
                             <td><b>{index + 1}</b></td>
                             <td>{entry.date}</td>
                             <td>{entry.score}</td>
-                            <td>
-                                {Math.floor(entry.time / 60)}:{(entry.time % 60).toFixed(2).padStart(5, '0')}
-                            </td>
+                            <td>{formatTime(entry.time)}</td>
                         </tr>
                     ))}
+
+                    {bestTimes.length === 0 && (
+                        <tr>
+                            <td colSpan={4}>No recorded scores yet!</td>
+                        </tr>
+                    )}
                 </tbody>
             </table>
-        </div>
+            <button
+                className="clear-leaderboard-button"
+                onClick={() => setShowClearModal(true)}
+                disabled={bestTimes.length === 0}
+            >
+                Clear Leaderboard
+            </button>
+
+            {/* Display the confirmation popup */}
+            {showClearModal && (
+                <ClearLeaderboardModal
+                    onConfirm={handleClear}
+                    onCancel={() => setShowClearModal(false)}
+                />
+            )}
+                </div>
     )
 }
 

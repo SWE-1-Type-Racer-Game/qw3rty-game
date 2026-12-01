@@ -7,9 +7,16 @@ export function useTimer() {
 	useEffect(() => {
 		if (!isRunning) return
 
+		let previousTime = performance.now()
+
 		const intervalId = setInterval(() => {
-			setElapsedSeconds((prev) => prev + 1)
-		}, 1000)
+			const currentTime = performance.now()
+			const difference = (currentTime - previousTime) / 1000
+
+			previousTime = currentTime
+
+			setElapsedSeconds((prev) => prev + difference)
+		}, 10)
 
 		return () => clearInterval(intervalId)
 	}, [isRunning])

@@ -73,3 +73,46 @@
 .leaderboard-table tbody tr:hover {
   background-color: #383838;
 }
+
+.clear-leaderboard-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  min-width: 0;
+  padding: 8px 16px;
+  font-size: 14px;
+  color: #dc3545;
+  background-color: rgba(220, 53, 69, 0.1);
+  border-color: rgba(220, 53, 69, 0.5);
+}
+
+.clear-leaderboard-button:hover:not(:disabled) {
+  border-color: #dc3545;
+  background-color: rgba(220, 53, 69, 0.2);
+  box-shadow: 0 0 10px rgba(220, 53, 69, 0.3);
+}
+
+/* Clear leaderboard confirmation popup */
+.clear-leaderboard-modal h2 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--text-h);
+  margin: 0;
+}
+
+.clear-leaderboard-modal p {
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Highlight the destructive action */
+.clear-confirm-button {
+  background-color: #a83232;
+  border-color: #a83232;
+  color: #fff;
+}
+
+.clear-confirm-button:hover {
+  background-color: #c43b3b;
+  border-color: #c43b3b;
+}
