@@ -63,7 +63,7 @@ export class PromptGenerator{
 ]
 
     getRandomPrompts(){ 
-        const pool = [...prompts]
+        const pool = [...this.prompts]
         const random = []
         for (let i = 49; i > 39; i--) {
             random.push(pool.splice(Math.floor(Math.random() * (i + 1)), 1)[0]);
