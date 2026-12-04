@@ -18,7 +18,7 @@ export function useRace() {
 		const totalCharacters = correctCharacters + typoCount
 		const accuracy = totalCharacters === 0 ? 0 : correctCharacters / totalCharacters
 
-		return Math.round((correctCharacters / elapsedSeconds) * 60 * accuracy + answerBonus)
+		return Math.round((correctCharacters / elapsedSeconds) * 60 * accuracy + answerBonus) * 10
 	}
 
 	const startRace = () => {

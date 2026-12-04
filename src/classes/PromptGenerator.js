@@ -31,7 +31,8 @@ export class PromptGenerator{
     {id: 23, text: "Emily has {num1} bags. Each bag contains {num2} apples. How many apples does Emily have in total?", correctAnswer: "{num3}", category: "Multiplication", isCompleted: false},
     {id: 24, text: "David has {num1} friends. Each friend has {num2} pencils. How many pencils do his friends have in total?", correctAnswer: "{num3}", category: "Multiplication", isCompleted: false},
     {id: 25, text: "Olivia has {num1} boxes. Each box contains {num2} toys. How many toys does Olivia have in total?", correctAnswer: "{num3}", category: "Multiplication", isCompleted: false},
-    {id: 26, text: "Liam sets up {num1} rows with {num2} chairs in each row. How many chairs are there in all?", correctAnswer: "{num3}", category: "Multiplication", isCompleted: false},    {id: 27, text: "Sophia has {num1} friends. Each friend has {num2} stickers. How many stickers do her friends have in total?", correctAnswer: "{num3}", category: "Multiplication", isCompleted: false},
+    {id: 26, text: "Liam sets up {num1} rows with {num2} chairs in each row. How many chairs are there in all?", correctAnswer: "{num3}", category: "Multiplication", isCompleted: false},
+    {id: 27, text: "Sophia has {num1} friends. Each friend has {num2} stickers. How many stickers do her friends have in total?", correctAnswer: "{num3}", category: "Multiplication", isCompleted: false},
     {id: 28, text: "Ethan has {num1} boxes. Each box contains {num2} toys. How many toys does Ethan have in total?", correctAnswer: "{num3}", category: "Multiplication", isCompleted: false},
     {id: 29, text: "Ava has {num1} pencils. Each pencil costs {num2} dollars. How much money does Ava spend on pencils?", correctAnswer: "{num3}", category: "Multiplication", isCompleted: false},
     {id: 30, text: "Mia has {num1} friends. Each friend has {num2} candies. How many candies do her friends have in total?", correctAnswer: "{num3}", category: "Multiplication", isCompleted: false},
@@ -81,26 +82,26 @@ export class PromptGenerator{
     generateValues({ category, operation }) {
         switch (category) {
             case "Addition": {
-                const num1 = this.randomInt(100, 999)
-                const num2 = this.randomInt(25, 999)
+                const num1 = this.randomInt(10, 99)
+                const num2 = this.randomInt(10, 99)
                 return { num1, num2, num3: num1 + num2 }
             }
 
             case "Subtraction": {
-                const num2 = this.randomInt(25, 499)
-                const num3 = this.randomInt(25, 499)
+                const num2 = this.randomInt(10, 99)
+                const num3 = this.randomInt(10, 99)
                 return { num1: num2 + num3, num2, num3 }
             }
 
             case "Multiplication": {
-                const num1 = this.randomInt(2, 9)
-                const num2 = this.randomInt(12, 49)
+                const num1 = this.randomInt(2, 12)
+                const num2 = this.randomInt(2, 12)
                 return { num1, num2, num3: num1 * num2 }
             }
 
             case "Division": {
-                const num2 = this.randomInt(2, 9)
-                const num3 = this.randomInt(12, 49)
+                const num2 = this.randomInt(2, 12)
+                const num3 = this.randomInt(2, 12)
                 return { num1: num2 * num3, num2, num3 }
             }
 
@@ -128,7 +129,7 @@ export class PromptGenerator{
     getRandomPrompts() {
         const pool = [...this.prompts]
         const prompts = []
-        const count = Math.min(10, pool.length)
+        const count = Math.min(5, pool.length)
 
         for (let i = 0; i < count; i++) {
             const index = this.randomInt(0, pool.length - 1)
