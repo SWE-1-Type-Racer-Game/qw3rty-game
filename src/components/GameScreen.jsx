@@ -133,7 +133,7 @@ export function GameScreen({ onQuit, onViewLeaderboard, onRaceComplete }) {
                 isIncorrect={typing.isIncorrect}
             />
 
-            <p className="prompts-left">Prompt <span>{promptIndex+1}</span> of 10</p>
+            <p className="prompts-left">Prompt <span>{promptIndex+1}</span> of 5</p>
 
             <InputBox
                 onChange={handleChange}
