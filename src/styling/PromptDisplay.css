@@ -13,3 +13,8 @@
     font-weight: bold;
     line-height: 1.4;
 }
+
+.prompt-display--blurred {
+    filter: blur(8px);
+    user-select: none;
+}

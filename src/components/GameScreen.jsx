@@ -127,6 +127,7 @@ export function GameScreen({ onQuit, onViewLeaderboard, onRaceComplete }) {
             </p>
 
             <PromptDisplay
+                isBlurred={status === 'idle'}
                 prompt={prompt.text}
                 correct={typing.correct}
                 incorrect={typing.incorrect}
