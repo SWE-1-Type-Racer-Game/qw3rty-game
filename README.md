@@ -17,8 +17,9 @@ The game runs entirely in your browser, so there's nothing to download or instal
 1. From the main menu, click **Begin Racing!**, then **Start Race**. The timer starts right away.
 2. Type the word problem shown on screen exactly as written. Mistakes are highlighted, and you need to fix a typo before you can keep typing. Copy and paste are disabled.
 3. Once the prompt is typed correctly, an answer box appears. Enter the correct answer to the math problem to move on to the next prompt.
-4. Complete all 10 prompts to finish the race and see your results: score and number of typos.
-5. From the results screen you can **Play Again**, **View Leaderboard** or **Quit** to the main menu.
+4. Complete all 5 prompts to finish the race and see your results: score, completion time, and number of typos.
+5. From the results screen you can **Play Again**, **View Leaderboard** or **Quit** to the main menu. 
+6. The leaderboard will display your top 5 times, and if you would like a fresh restart, click **Clear Leaderboard** in the bottom right.
 
 You can **Pause** at any time during a race to resume, restart or quit.
 
@@ -33,17 +34,11 @@ You can **Pause** at any time during a race to resume, restart or quit.
 - Results screen with score and typo count
 - Leaderboard screen showing the top 5 best times
 
-## Known Limitations
-
-This is a prototype, so a few things are still in progress:
-
-- **Leaderboard:** the leaderboard currently shows sample data. Race results are not yet saved to it, and it does not persist between page reloads.
-- **Prompts:** there is currently one fixed set of 10 math word problems, always shown in the same order.
-
 ## Future Work
 
-- Save race results to the leaderboard and persist them between sessions
-- Larger prompt pool with randomized order and difficulty levels
+- Expand the prompt pool to include additional mathematical topics
+- Support additional grade levels and difficulty levels
+- Expand educational content beyond mathematics
 
 ## Tech Stack
 
