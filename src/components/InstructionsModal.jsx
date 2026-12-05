@@ -15,7 +15,7 @@ const InstructionsModal = ({ onClose }) => {
           math problem to move on to the next prompt.
         </li>
         <li>
-          Complete all 10 prompts to finish the race and see your results: score and number of typos.
+          Complete all 5 prompts to finish the race and see your results: score and number of typos.
         </li>
         <li>
           From the results screen you can <strong>Play Again</strong>, <strong>View Leaderboard</strong>,
